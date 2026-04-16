@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CarePlus Hospital 🏥</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>CarePlus Hospital 🏥</h1>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#departments">Departments</a>
+        <a href="#doctors">Doctors</a>
+        <a href="#appointment">Appointment</a>
+    </nav>
+
+    <button onclick="toggleMode()">🌙</button>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+    <h2>Your Health, Our Priority</h2>
+    <p>24/7 Emergency Care • Expert Doctors • Modern Treatment</p>
+    <button onclick="scrollToSection('appointment')">Book Appointment</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>About Us</h2>
+    <p>We provide world-class healthcare with expert doctors and advanced facilities.</p>
+</section>
+
+<!-- DEPARTMENTS -->
+<section id="departments">
+    <h2>Departments</h2>
+    <div class="grid">
+        <div>Cardiology</div>
+        <div>Neurology</div>
+        <div>Orthopedics</div>
+        <div>Pediatrics</div>
+        <div>Dermatology</div>
+    </div>
+</section>
+
+<!-- DOCTORS -->
+<section id="doctors">
+    <h2>Doctors</h2>
+
+    <input type="text" placeholder="Search doctor..." onkeyup="searchDoctor(this.value)">
+
+    <div class="card">Dr. Rao - Cardiology</div>
+    <div class="card">Dr. Mehta - Neurology</div>
+    <div class="card">Dr. Sharma - Orthopedics</div>
+</section>
+
+<!-- APPOINTMENT -->
+<section id="appointment">
+    <h2>Book Appointment</h2>
+
+    <form onsubmit="bookAppointment(event)">
+        <input type="text" placeholder="Patient Name" required>
+        <input type="date" required>
+        <input type="time" required>
+
+        <select required>
+            <option>Select Doctor</option>
+            <option>Dr. Rao</option>
+            <option>Dr. Mehta</option>
+        </select>
+
+        <button type="submit">Book Now</button>
+    </form>
+
+    <p id="msg"></p>
+</section>
+
+<!-- CHATBOT -->
+<div class="chatbot">
+    <div class="chat-header">Care AI Assistant 🤖</div>
+
+    <div id="chatBox" class="chat-box"></div>
+
+    <div class="chat-input">
+        <input id="chatInput" placeholder="Ask about doctors, emergency, symptoms..." onkeypress="handleEnter(event)">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 CarePlus Hospital | Emergency: 108</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
